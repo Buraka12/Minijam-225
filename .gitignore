@@ -1,3 +1,29 @@
 # Godot 4+ specific ignores
-.godot/
 /android/
+# Godot 4 önbellek ve yerel editör dosyaları
+.godot/
+*.translation
+
+# C# / .NET derleme çıktıları
+bin/
+obj/
+.mono/
+data_*/
+
+# IDE ve yerel kullanıcı ayarları
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.csproj.user
+
+# Export / Build çıktıları (isteğe bağlı klasör adların)
+build/
+builds/
+export/
+exports/
+
+# İşletim sistemi kalıntıları
+.DS_Store
+Thumbs.db
