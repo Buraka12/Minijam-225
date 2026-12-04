@@ -1,26 +1,31 @@
 [gd_scene format=3 uid="uid://i3c14l0bx1le"]
 
+[ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h8pov"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_p7qq0"]
-sky_material = SubResource("ProceduralSkyMaterial_h8pov")
-
-[sub_resource type="Environment" id="Environment_ljvdd"]
-background_mode = 2
-sky = SubResource("Sky_p7qq0")
+[ext_resource type="Environment" uid="uid://eq41se405t8v" path="res://Assets/new_environment.tres" id="1_rfhns"]
+[ext_resource type="PackedScene" uid="uid://cx1oj22snosav" path="res://Scenes/cocpitModel.tscn" id="2_p7qq0"]
+[ext_resource type="PackedScene" uid="uid://bp8axdfo3oha4" path="res://Scenes/sample_object.tscn" id="3_ljvdd"]
 
 [node name="Miner" type="Node3D" unique_id=41125613]
+script = ExtResource("1_7xmpc")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=949334595]
-environment = SubResource("Environment_ljvdd")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=636581534]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.991962, 0)
-shadow_enabled = true
+environment = ExtResource("1_rfhns")
 
 [node name="Player" parent="." unique_id=601120303 instance=ExtResource("1_h8pov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DrillCocpitModel" parent="." unique_id=40146788 instance=ExtResource("2_p7qq0")]
+
+[node name="Lights" type="Node3D" parent="." unique_id=1844572425]
+transform = Transform3D(1, 0, 0, 0, -0.5819158, 0.81324905, 0, -0.81324905, -0.5819158, 0, 2.2834802, -1.8266122)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1020767601]
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Lights" unique_id=146065301]
+transform = Transform3D(-1, 7.109649e-08, 5.0872696e-08, -7.109649e-08, -0.32274804, -0.9464849, -5.0872696e-08, -0.9464849, 0.32274804, 0, -5.3385525, -3.2878575)
+
+[node name="Objects" type="Node3D" parent="." unique_id=1725361015]
+
+[node name="SampleObject" parent="Objects" unique_id=643845982 instance=ExtResource("3_ljvdd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4383576, 1.0140733, -1.4312928)
