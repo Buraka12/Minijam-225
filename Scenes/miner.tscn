@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
 [ext_resource type="Environment" uid="uid://eq41se405t8v" path="res://Assets/new_environment.tres" id="1_rfhns"]
-[ext_resource type="PackedScene" uid="uid://cx1oj22snosav" path="res://Scenes/cocpitModel.tscn" id="2_p7qq0"]
-[ext_resource type="PackedScene" uid="uid://bp8axdfo3oha4" path="res://Scenes/sample_object.tscn" id="3_ljvdd"]
+[ext_resource type="PackedScene" uid="uid://smbxggv3rlc3" path="res://Scenes/DrillCokpit.tscn" id="4_rfhns"]
 
 [node name="Miner" type="Node3D" unique_id=41125613]
 script = ExtResource("1_7xmpc")
@@ -14,8 +13,6 @@ environment = ExtResource("1_rfhns")
 
 [node name="Player" parent="." unique_id=601120303 instance=ExtResource("1_h8pov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="DrillCocpitModel" parent="." unique_id=40146788 instance=ExtResource("2_p7qq0")]
 
 [node name="Lights" type="Node3D" parent="." unique_id=1844572425]
 transform = Transform3D(1, 0, 0, 0, -0.5819158, 0.81324905, 0, -0.81324905, -0.5819158, 0, 2.2834802, -1.8266122)
@@ -27,5 +24,4 @@ transform = Transform3D(-1, 7.109649e-08, 5.0872696e-08, -7.109649e-08, -0.32274
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
-[node name="SampleObject" parent="Objects" unique_id=643845982 instance=ExtResource("3_ljvdd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4383576, 1.0140733, -1.4312928)
+[node name="MiniJamDrillCocpit" parent="." unique_id=672363371 instance=ExtResource("4_rfhns")]
