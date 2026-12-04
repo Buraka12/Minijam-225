@@ -1,0 +1,27 @@
+[gd_resource type="Environment" format=3 uid="uid://eq41se405t8v"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nnsk1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_rwgxs"]
+sky_material = SubResource("ProceduralSkyMaterial_nnsk1")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_rwgxs")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_white = 16.0
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 2.4
+glow_enabled = true
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_aerial_perspective = 0.5

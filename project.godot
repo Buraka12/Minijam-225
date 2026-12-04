@@ -13,6 +13,7 @@ config_version=5
 config/name="Minijam"
 run/main_scene="uid://i3c14l0bx1le"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+run/max_fps=144
 config/icon="res://icon.svg"
 
 [display]
@@ -55,9 +56,16 @@ Use={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+common/max_fps=144
+common/default_filters/anisotropic_filtering_level=4
+common/quality/msaa_3d=3
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/anisotropic_filtering_level=4
+anti_aliasing/quality/msaa_3d=3

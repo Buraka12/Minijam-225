@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3bsio5q0kfjj"]
 
 [ext_resource type="Script" uid="uid://c0u7rklehnbba" path="res://Scripts/Player.cs" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://31ynihmad64a" path="res://Assets/UIs/chrossair.png" id="2_cvnsp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mrk7y"]
 radius = 0.4
@@ -8,6 +9,22 @@ height = 1.65
 
 [node name="Player" type="CharacterBody3D" unique_id=601120303]
 script = ExtResource("1_v0iea")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1334530785]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=681055736]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.5
+offset_top = -4.5
+offset_right = 4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cvnsp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=906227029]
 shape = SubResource("CapsuleShape3D_mrk7y")
