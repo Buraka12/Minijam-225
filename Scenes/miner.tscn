@@ -29,9 +29,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47761703, -0.105835795, -0.
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
 [node name="ThrotleLever" parent="Objects" unique_id=1975327120 instance=ExtResource("6_5pfqj")]
+transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.8660254, 8.742278e-08, 0.8660254, -0.49999994, 1.7216763, 0.91329944, -1.5774555)
 
 [node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
 
 [node name="SteamRope" parent="Objects" unique_id=1771911727 instance=ExtResource("5_3guh4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4450772, 1.8593693, -1.69426)
 
 [node name="MiniJamDrillCocpit" parent="." unique_id=672363371 instance=ExtResource("4_rfhns")]

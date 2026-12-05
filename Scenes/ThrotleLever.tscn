@@ -36,17 +36,17 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xcgww")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_l6cbt"]
-size = Vector3(0.19335525, 0.24355859, 0.06000003)
+[sub_resource type="BoxShape3D" id="BoxShape3D_11osj"]
+size = Vector3(0.35190958, 0.3316416, 0.21074493)
 
 [node name="ThrotleLever" type="StaticBody3D" unique_id=1975327120]
 collision_layer = 5
 script = ExtResource("1_11osj")
 
 [node name="SpeedHandle" type="MeshInstance3D" parent="." unique_id=108872431]
-transform = Transform3D(1.7881393e-07, -1.0000001, -2.9802322e-08, 0.9702958, 1.7881393e-07, -0.24192192, 0.24192192, 2.9802322e-08, 0.9702957, 1.7200782, 0.99359244, -1.5661097)
+transform = Transform3D(1.9470718e-07, -1.0000001, -1.4781001e-08, 1, 1.9470721e-07, 0, 2.8779672e-15, -1.4781003e-08, 1, 0, 0.15722331, 0)
 mesh = SubResource("ArrayMesh_x7owy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783973500]
-transform = Transform3D(1.7881393e-07, -1.0000001, -2.9802322e-08, 0.9702958, 1.7881393e-07, -0.24192192, 0.24192192, 2.9802322e-08, 0.9702957, 1.7200782, 0.92499566, -1.5832127)
-shape = SubResource("BoxShape3D_l6cbt")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=414161360]
+transform = Transform3D(1.9470718e-07, -1.0000001, -1.4781001e-08, 1, 1.9470721e-07, 0, 2.8779672e-15, -1.4781003e-08, 1, -0.0022465964, 0.12025492, -0.002532512)
+shape = SubResource("BoxShape3D_11osj")

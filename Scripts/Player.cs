@@ -44,10 +44,11 @@ public partial class Player : CharacterBody3D
         if (@event is InputEventMouseMotion)
         {
             InputEventMouseMotion motion = @event as InputEventMouseMotion;
-			if(ActiveTarget != null && ActiveTarget.LocksCamera)
+			if(ActiveTarget != null)
 			{
+				Sens = 0.5f;
 				ActiveTarget.OnMouseDrag(motion.Relative);
-				return;
+				
 			}
             Rotation = new Vector3(Rotation.X,Rotation.Y - motion.Relative.X / 1000 * Sens , Rotation.Z);
 			Head.Rotation = new Vector3(Mathf.Clamp(Head.Rotation.X - motion.Relative.Y / 1000 * Sens,Mathf.DegToRad(-85) ,Mathf.DegToRad(85)) , Head.Rotation.Y , Head.Rotation.Z);
@@ -72,13 +73,17 @@ public partial class Player : CharacterBody3D
     }
     private void handleInteract()
 	{
-		if (InteractionRay.IsColliding())
-		{
-			if (Input.IsActionJustReleased("Use") && ActiveTarget != null)
+		if (Input.IsActionJustReleased("Use") && ActiveTarget != null)
 			{
+				Sens = 3f;
 				ActiveTarget.OnInteractEnd();
 				ActiveTarget = null;
 			}
+
+
+		if (InteractionRay.IsColliding())
+		{
+			
 
 			GodotObject colider = InteractionRay.GetCollider();
 			if (colider is IInteractable target)

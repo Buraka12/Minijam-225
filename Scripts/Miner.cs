@@ -24,7 +24,7 @@ public partial class Miner : Node3D
     {
         GD.Print("Water");
     }
-    public void UseSteam(bool newSteam)
+    public void UseSteam(int newSteam)
     {
         GD.Print("steamstate:" + newSteam);
     }
