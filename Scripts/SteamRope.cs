@@ -4,14 +4,9 @@ using System.Collections.Generic;
 
 public partial class SteamRope : InteractableBase
 {
-    public override bool LocksCamera => true;
     public event Action<int> OnPullStateChanged;
     public int IsPulling { get; private set; }
-    [Export] private float stepThreshold = 40f;
-    Tween activeTween;
-
     private Vector3[] levelPos;
-    public float drag = 0.0f;
     private Vector3 basePos;
     public override void _Ready()
     {
@@ -48,7 +43,6 @@ public partial class SteamRope : InteractableBase
 
     public override void OnInteractEnd()
     {
-        drag = 0f;
         if (IsPulling != 0)
         {
             IsPulling = 0;
@@ -57,6 +51,8 @@ public partial class SteamRope : InteractableBase
         activeTween?.Kill();
         activeTween = GetTree().CreateTween();
         activeTween.TweenProperty(this, "position", basePos, 0.1);
+        
+        drag = 0.0f;
     }
 
 }

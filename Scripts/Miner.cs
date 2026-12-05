@@ -10,7 +10,7 @@ public partial class Miner : Node3D
    
     public override void _Ready()
     {
-        WaterValve.OnWaterUsed += UseWater;
+        WaterValve.OnWaterStateChanged += UseWater;
         SteamRope.OnPullStateChanged += UseSteam;
         ThrotleLever.OnThrotleChanged += UseThrotle; 
        
@@ -20,9 +20,9 @@ public partial class Miner : Node3D
     {
         GD.Print("Throtle:" + newLevel);
     }
-    public void UseWater()
+    public void UseWater(bool newWater)
     {
-        GD.Print("Water");
+        GD.Print("Water" + newWater);
     }
     public void UseSteam(int newSteam)
     {
@@ -32,7 +32,7 @@ public partial class Miner : Node3D
     public override void _ExitTree()
     {
         if(ThrotleLever != null) ThrotleLever.OnThrotleChanged -= UseThrotle;
-        if(WaterValve != null) WaterValve.OnWaterUsed -= UseWater;
+        if(WaterValve != null) WaterValve.OnWaterStateChanged -= UseWater;
         if(SteamRope != null) SteamRope.OnPullStateChanged -= UseSteam;
 
     }

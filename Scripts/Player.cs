@@ -7,7 +7,10 @@ public partial class Player : CharacterBody3D
     private float Acceleration = 25.0f;
     private float Friction = 35.0f;
 
-    private float Sens = 3.0f;
+    private float BaseSens = 3.0f;
+	private float DragSens = 0.5f;
+
+	private float Sens ;
 
     private Node3D Head;
     private Camera3D Cam;
@@ -24,6 +27,7 @@ public partial class Player : CharacterBody3D
         Cam = GetNode<Camera3D>("Head/Camera3D");
         InteractionRay = GetNode<RayCast3D>("Head/Camera3D/RayCast3D");
 
+		Sens = BaseSens;
         Input.MouseMode = Input.MouseModeEnum.Captured;
         
     }
@@ -46,7 +50,7 @@ public partial class Player : CharacterBody3D
             InputEventMouseMotion motion = @event as InputEventMouseMotion;
 			if(ActiveTarget != null)
 			{
-				Sens = 0.5f;
+				Sens = DragSens;
 				ActiveTarget.OnMouseDrag(motion.Relative);
 				
 			}
@@ -75,7 +79,7 @@ public partial class Player : CharacterBody3D
 	{
 		if (Input.IsActionJustReleased("Use") && ActiveTarget != null)
 			{
-				Sens = 3f;
+				Sens = BaseSens;
 				ActiveTarget.OnInteractEnd();
 				ActiveTarget = null;
 			}

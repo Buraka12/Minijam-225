@@ -3,15 +3,10 @@ using System;
 
 public partial class ThrotleLever : InteractableBase
 {
-    public override bool LocksCamera => false;
     public event Action<int> OnThrotleChanged;
-    public float drag = 0.0f;
-    [Export] private float stepThreshold = 40f;
     public int currLevel = 0;
 
-    Tween activeTween;
-
-    private readonly float[] levelAngles = { -60f, -20f, 10f, 30f };
+    private readonly float[] levelAngles = { -60f, -30f, 0f, 30f };
 
     public override void _Ready()
     {

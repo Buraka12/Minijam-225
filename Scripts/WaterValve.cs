@@ -3,31 +3,41 @@ using System;
 
 public partial class WaterValve : InteractableBase
 {
+    public event Action<bool> OnWaterStateChanged;
 
-    public event Action OnWaterUsed;
+    public bool IsOpen { get; private set; }
 
     public override void _Ready()
     {
         base._Ready();
     }
 
-
-    public override void OnInteractStart(Player player)
+    public override void OnMouseDrag(Vector2 mouseDelta)
     {
-        Tween tween = GetTree().CreateTween();
-        GD.Print(tmesh.Rotation.X);
-        tween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(40f) ,0.5).AsRelative();
-        tween.TweenCallback(Callable.From(() =>GD.Print(tmesh.Rotation.X)));
+        drag += mouseDelta.X;
+        if (Mathf.Abs(drag) >= stepThreshold)
+        {
+            bool targetState = drag > 0f; // Sağa: açık (true), Sola: kapalı (false)
+            drag = 0f;
 
-        tween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(5f) ,0.5).AsRelative();
-        tween.TweenCallback(Callable.From(() =>GD.Print(tmesh.Rotation.X)));
+            if (targetState != IsOpen)
+            {
+                IsOpen = targetState;
+                OnWaterStateChanged?.Invoke(IsOpen);
+                activeTween?.Kill();
+                activeTween = GetTree().CreateTween();
+                
+                var condition = IsOpen ? 90.0f : 0.0f;
+                activeTween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(condition),0.5);
 
-        tween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(180f) ,1).AsRelative();
-        tween.TweenCallback(Callable.From(() =>GD.Print(tmesh.Rotation.X)));
 
-        OnWaterUsed?.Invoke();
+            }
+        }
     }
 
-
+    public override void OnInteractEnd()
+    {
+        drag = 0.0f;
+    }
 
 }
