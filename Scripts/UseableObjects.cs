@@ -3,9 +3,9 @@ using System;
 
 public enum ObjectType
 {
-    MineScreen,
-    WaterPipe,
-    SteamPipe,
+    ThrothleLever,
+    WaterValve,
+    SteamValve,
 }
 public partial class UseableObjects : StaticBody3D , IInteractable
 {
@@ -13,6 +13,10 @@ public partial class UseableObjects : StaticBody3D , IInteractable
     private Material highlight;
 
     [Export] private ObjectType Type;
+
+    public event Action OnWaterValveUsed;
+    public event Action OnSteamValveUsed;
+    public event Action OnThrotleLeverUsed;
 
     public override void _Ready()
     {
@@ -43,16 +47,16 @@ public partial class UseableObjects : StaticBody3D , IInteractable
     {
         switch (Type)
         {
-            case ObjectType.MineScreen:
-            GD.Print("ÇookBüyükPornoDönüyorBurda");
+            case ObjectType.ThrothleLever:
+            OnThrotleLeverUsed?.Invoke();
             break;
 
-            case ObjectType.SteamPipe:
-            //
+            case ObjectType.SteamValve:
+            OnSteamValveUsed?.Invoke();
             break;
 
-            case ObjectType.WaterPipe:
-            //
+            case ObjectType.WaterValve:
+            OnWaterValveUsed?.Invoke();
             break;
         
         }

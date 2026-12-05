@@ -38,3 +38,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14705834)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1076043421]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -1.6, 0)
+collision_mask = 4
+collide_with_areas = true

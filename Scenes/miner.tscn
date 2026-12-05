@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
 [ext_resource type="Environment" uid="uid://eq41se405t8v" path="res://Assets/new_environment.tres" id="1_rfhns"]
+[ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/water_valve.tscn" id="4_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://smbxggv3rlc3" path="res://Scenes/DrillCokpit.tscn" id="4_rfhns"]
+[ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/hot_gas_handle.tscn" id="5_3guh4"]
+[ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/speed_handle.tscn" id="6_5pfqj"]
 
-[node name="Miner" type="Node3D" unique_id=41125613]
+[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("ThrotleLever", "WaterValve", "SteamValve")]
 script = ExtResource("1_7xmpc")
+ThrotleLever = NodePath("Objects/SpeedHandle")
+WaterValve = NodePath("Objects/WaterValve")
+SteamValve = NodePath("Objects/HotGasHandle")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=949334595]
 environment = ExtResource("1_rfhns")
@@ -18,10 +24,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, -0.5819158, 0.81324905, 0, -0.81324905, -0.5819158, 0, 2.2834802, -1.8266122)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1020767601]
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="Lights" unique_id=146065301]
-transform = Transform3D(-1, 7.109649e-08, 5.0872696e-08, -7.109649e-08, -0.32274804, -0.9464849, -5.0872696e-08, -0.9464849, 0.32274804, 0, -5.3385525, -3.2878575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47761703, -0.105835795, -0.075730085)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
+
+[node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
+
+[node name="HotGasHandle" parent="Objects" unique_id=1771911727 instance=ExtResource("5_3guh4")]
+
+[node name="SpeedHandle" parent="Objects" unique_id=1975327120 instance=ExtResource("6_5pfqj")]
+collision_layer = 5
 
 [node name="MiniJamDrillCocpit" parent="." unique_id=672363371 instance=ExtResource("4_rfhns")]
