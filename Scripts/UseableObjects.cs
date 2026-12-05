@@ -56,6 +56,9 @@ public partial class UseableObjects : StaticBody3D , IInteractable
             break;
 
             case ObjectType.WaterValve:
+            Tween tween = GetTree().CreateTween();
+            //tween.TweenProperty(tmesh,"rotation",new Vector3(Mathf.DegToRad(30.0f),0.0f,0.0f),1.0);
+            tween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(Mathf.RadToDeg(tmesh.Rotation.X) + 360.0f),1.5);
             OnWaterValveUsed?.Invoke();
             break;
         
