@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://u3woxvogf8g2"]
 
-[ext_resource type="Script" uid="uid://dwxiq64j82ja4" path="res://Scripts/UseableObjects.cs" id="1_l6cbt"]
+[ext_resource type="Script" uid="uid://2e6knayp6t7n" path="res://Scripts/ThrotleLever.cs" id="1_11osj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmkoo"]
 
@@ -39,8 +39,9 @@ shadow_mesh = SubResource("ArrayMesh_xcgww")
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6cbt"]
 size = Vector3(0.19335525, 0.24355859, 0.06000003)
 
-[node name="SpeedHandle" type="StaticBody3D" unique_id=1975327120]
-script = ExtResource("1_l6cbt")
+[node name="ThrotleLever" type="StaticBody3D" unique_id=1975327120]
+collision_layer = 5
+script = ExtResource("1_11osj")
 
 [node name="SpeedHandle" type="MeshInstance3D" parent="." unique_id=108872431]
 transform = Transform3D(1.7881393e-07, -1.0000001, -2.9802322e-08, 0.9702958, 1.7881393e-07, -0.24192192, 0.24192192, 2.9802322e-08, 0.9702957, 1.7200782, 0.99359244, -1.5661097)

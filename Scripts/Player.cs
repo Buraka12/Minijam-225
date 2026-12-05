@@ -13,7 +13,8 @@ public partial class Player : CharacterBody3D
     private Camera3D Cam;
     private RayCast3D InteractionRay;
 
-    private IInteractable curr_target;
+    private IInteractable CurrTarget;
+	private IInteractable ActiveTarget;
 
 
 
@@ -43,6 +44,11 @@ public partial class Player : CharacterBody3D
         if (@event is InputEventMouseMotion)
         {
             InputEventMouseMotion motion = @event as InputEventMouseMotion;
+			if(ActiveTarget != null && ActiveTarget.LocksCamera)
+			{
+				ActiveTarget.OnMouseDrag(motion.Relative);
+				return;
+			}
             Rotation = new Vector3(Rotation.X,Rotation.Y - motion.Relative.X / 1000 * Sens , Rotation.Z);
 			Head.Rotation = new Vector3(Mathf.Clamp(Head.Rotation.X - motion.Relative.Y / 1000 * Sens,Mathf.DegToRad(-85) ,Mathf.DegToRad(85)) , Head.Rotation.Y , Head.Rotation.Z);
 		}
@@ -63,42 +69,45 @@ public partial class Player : CharacterBody3D
 		velocity.X = horizontalVelocity.X;
 		velocity.Z = horizontalVelocity.Z;
 
-		Console.WriteLine(velocity);
     }
     private void handleInteract()
 	{
 		if (InteractionRay.IsColliding())
 		{
+			if (Input.IsActionJustReleased("Use") && ActiveTarget != null)
+			{
+				ActiveTarget.OnInteractEnd();
+				ActiveTarget = null;
+			}
+
 			GodotObject colider = InteractionRay.GetCollider();
 			if (colider is IInteractable target)
 			{
-				if (curr_target != target)
+				
+				if (CurrTarget != target)
 				{
 					clearTarget();
-					curr_target = target;
-					curr_target.setHighlight(true);
+					CurrTarget = target;
+					CurrTarget.SetHighlight(true);
 				}
 				if (Input.IsActionJustPressed("Use"))
 				{
-					curr_target.interact(this);
+					ActiveTarget = CurrTarget;
+					ActiveTarget.OnInteractStart(this);
 				}
 				return;
 			}
 		}
-        
 		clearTarget();
 	}
-
     private void clearTarget()
 	{
-		if (curr_target != null)
+		if (CurrTarget != null)
 		{
-			curr_target.setHighlight(false);
-			curr_target=null;
+			CurrTarget.SetHighlight(false);
+			CurrTarget=null;
 		}
 	}
-
-
 }
 
 

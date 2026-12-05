@@ -3,35 +3,38 @@ using System;
 
 public partial class Miner : Node3D
 {
-    [Export] public UseableObjects ThrotleLever;
-    [Export] public UseableObjects WaterValve;
-    [Export] public UseableObjects SteamValve;
+    
+    [Export] public ThrotleLever ThrotleLever;
+    [Export] public WaterValve WaterValve;
+    [Export] public SteamRope SteamRope;
+   
     public override void _Ready()
     {
-        WaterValve.OnWaterValveUsed += UseWater;
-        SteamValve.OnSteamValveUsed += UseSteam;
-        ThrotleLever.OnThrotleLeverUsed += UseThrotle;
+        WaterValve.OnWaterUsed += UseWater;
+        SteamRope.OnPullStateChanged += UseSteam;
+        ThrotleLever.OnThrotleChanged += UseThrotle; 
+       
     }
 
-    public void UseThrotle()
+    public void UseThrotle(int newLevel)
     {
-        GD.Print("Throtle");
+        GD.Print("Throtle:" + newLevel);
     }
     public void UseWater()
     {
         GD.Print("Water");
     }
-    public void UseSteam()
+    public void UseSteam(bool newSteam)
     {
-        GD.Print("Steam");
+        GD.Print("steamstate:" + newSteam);
     }
 
     public override void _ExitTree()
     {
-        if(ThrotleLever != null) ThrotleLever.OnThrotleLeverUsed -= UseThrotle;
-        if(WaterValve != null) WaterValve.OnWaterValveUsed -= UseWater;
-        if(SteamValve != null) SteamValve.OnSteamValveUsed -= UseSteam;
-        
+        if(ThrotleLever != null) ThrotleLever.OnThrotleChanged -= UseThrotle;
+        if(WaterValve != null) WaterValve.OnWaterUsed -= UseWater;
+        if(SteamRope != null) SteamRope.OnPullStateChanged -= UseSteam;
+
     }
 
 
