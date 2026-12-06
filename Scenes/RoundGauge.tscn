@@ -1,0 +1,130 @@
+[gd_scene format=4 uid="uid://c4lxegodqsi3n"]
+
+[ext_resource type="Texture2D" uid="uid://c1duv0uef0b0t" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_WorkStation_BaseColor.png" id="1_4wg77"]
+[ext_resource type="Texture2D" uid="uid://cvbc7q1ussvrt" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_WorkStation_Metallic-WorkStation_Roughness.png" id="2_ihfmy"]
+[ext_resource type="Texture2D" uid="uid://c7lxp0nm3nss8" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_WorkStation_Normal.png" id="3_lrbgc"]
+[ext_resource type="Texture2D" uid="uid://d3ef8440bakli" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_Accesiores_BaseColor128.png" id="4_7lgep"]
+[ext_resource type="Script" uid="uid://b3c8wlvlt5xgi" path="res://Scripts/RoundGauge.cs" id="4_ihfmy"]
+[ext_resource type="Texture2D" uid="uid://cjdnnjgg7c163" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_Accesiores_Emission128.png" id="5_8aqc4"]
+[ext_resource type="Texture2D" uid="uid://do8ccilbbupk5" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_Accesiores_Metallic128-Accesiores_Roughness128.png" id="6_g87it"]
+[ext_resource type="Texture2D" uid="uid://cgo66whjdead" path="res://Assets/Models/MiniJamDrillCocpit/MiniJamDrillCocpit_Accesiores_Normal128.png" id="7_m5jhf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_np33y"]
+resource_name = "ControlStation"
+cull_mode = 2
+albedo_texture = ExtResource("1_4wg77")
+metallic = 1.0
+metallic_texture = ExtResource("2_ihfmy")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ihfmy")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_lrbgc")
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wuqel"]
+_surfaces = [{
+"aabb": AABB(-0.10282186, 0, -0.11872852, 0.20564371, 0.03256266, 0.23745704),
+"format": 34896613377,
+"index_count": 132,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgAEAAAAAgADAAQAAQAAAAUABQAAAAYAAQAFAAcAAAAIAAYAAAAEAAgABgAJAAUABgAIAAkABQAKAAcABQAJAAoABwALAAEABwAKAAsAAQALAAMADAAJAAgADQAKAAkADQAJAAwADgALAAoADgAKAA0ADwADAAsADwALAA4ADgAQAA8ADAARAA0ADQASAA4ADgASABAADQARABIAEwADAA8ADwAQABQAEgAUABAADwAUABMAEwAEAAMAFQASABEAFAASABUADAAVABEAEwAUABYAFAAVABYAFwAEABMAEwAWABcAFwAWABUAFwAVAAwAFwAIAAQADAAIABcA"),
+"name": "ControlStation",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP+/AAD/fwAAAAAAAAAAAAD/PwAAAAD///8/AAAAAP///78AAP//AAD/vwAA/38AAP//AAD//wAA/z8AAP9//////wAA//////+/AAD//////z8AAP9///8AAAAAkOX//8eyAACQ5f//N00AAP9///9uGgAAbhr//zdNAABuGpR+N00AAJDllH43TQAA/3+Ufm4aAABuGv//x7IAAG4alH7HsgAAkOWUfseyAAD/f5R+kOUAAP9///+Q5QAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_le5pc"]
+resource_name = "MiniJamDrillCocpit_Circle_002"
+_surfaces = [{
+"aabb": AABB(-0.10282186, 0, -0.11872852, 0.20564371, 0.03256266, 0.23745704),
+"attribute_data": PackedByteArray("EA4wM/wsC0VfGAtF/CxVIV8YVSFLNzAzOqRtrUSojp36qiCe+qFxrGq0+J/ArimMorRNiwivwJ4tLYtcOj6yTuFAulRRLKlW8wR9VLoZ8FaBGFJcGQcgT5Wsh7MIr8CearT4nzenYbGBGFJcUSypVi0ti1y6GfBWorRNi8mmP3rRrJl3wK4pjKGkSX3ArimMVqsAjcmmP3oIr8Ce+qognjenYbE6pG2tWRrjUhkHIE8MCyJMuhnwVnorPlNRLKlWMDuKTDo+sk7Q2iia++iegfvo+pGlzJ6Bpcz6kdDacXlZGuNS4CpOUHorPlPsGixQVqsAjfqhaH6hpEl9ZaiajfqqIJ5lqJqNVqsAjUSojp16Kz5TETriSTA7ikzgKk5QDAsiTOwaLFBZGuNSCQziSQ=="),
+"format": 34896613399,
+"index_count": 132,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMAAwAAAAQAAQADAAUABgAHAAgABgAJAAcACgALAAwACgANAAsADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJAAjACYAJAAmACcAJwAmACgAJwAoACkAKgArACwAKgAtACsALgAtACoALgAvAC0AMAAvAC4AMAAxAC8AMgAzADQAMwAyADUANQAyADYAMwA1ADcAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkA"),
+"material": SubResource("StandardMaterial3D_np33y"),
+"name": "ControlStation",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 76,
+"vertex_data": PackedByteArray("AAAAAP+/usL/fwAAAAC6wgAAAAD/P7rC//8AAP+/usL/fwAA//+6wv//AAD/P7rCkOX//8ey392Q5ZR+N03d2pDl//83TXLakOWUfseyTd7//wAA/z/C7/9///8AAKnx/38AAAAALvL//////z9R7/9/AAD//6OZ//////+/b5n//wAA/79hmf9//////7GZAAAAAP8/c8EAAP///79ywQAAAAD/v3LBAAD///8/c8H//wAA/79Dzf//////P6TP//8AAP8/RtD//////7+tzAAAAAD/v1WV/3//////VZX/fwAA//9VlQAA////v1aV/38AAAAAwvIAAP///z9g9AAAAAD/P870/3///wAAXfJuGv//N02k2P9///8AAMvR/3///24addAAAP///z9k2f//////PwDFkOX//zdNHcT//////7/swpDl///HsqnCbhr//8eyvMYAAP///z8EzW4a//83TSPNAAD///+/wsb/f///kOXBwP9//////7fAkOX//8eyC8D//////78OwP9/lH5uGv//bhqUfsey//9uGpR+N03//5DllH7Hsv//kOWUfjdN////f5R+kOX//24a///HsuT//3+UfpDlyf//f///kOXF/24alH7Hsuf//3///24aorluGpR+N03ZtG4a//83TS+0/3+Ufm4aULqQ5f//N03PyP9/lH5uGtu8/3///24aOruQ5ZR+N016yv9///+Q5Rz8kOWUfseys/uQ5f//x7Kk+/9/lH6Q5Sv8bhr//zdNGvNuGpR+x7IV9G4a///Hsjn0bhqUfjdN9/KpLKppqSyqaaksqmmpLKppqSyqaaksqmm13qTQldsz0iPbbdIk32zQJLQeQo66QEonvEZMebIAQGGMmTozjL45J4yEOW2M0TqOozfuiaM57oijOu6PozfuA6UHSuCmwk1Xp7BOg6QISV9/CP3RgZz/CINa/x5/1/sbQoWxgD2uq1E8LapIQwKzadPTJpbXLy+F2Awx/9L/JZ/kQUlS5qdMH+lBUtvpuVPMwxieYbbOpC226KS5wyKeXeTQjejkio3a+7d3YvvHdv9//7//f/+//3//v/9//7//f/+//3//v43kgH8q5AF/HOTwfpvkkn8sG04VLh6rFKIekxTGGmQVdewT6abmTeq+5X7qLO3s6IbvCaj37USpv+1wqb/v3aduud5y57nPc/i58XNeub1y")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_wuqel")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5c30t"]
+resource_name = "Accesserios"
+cull_mode = 2
+albedo_texture = ExtResource("4_7lgep")
+metallic = 1.0
+metallic_texture = ExtResource("6_g87it")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("6_g87it")
+roughness_texture_channel = 1
+emission_enabled = true
+emission = Color(0.7353446, 0.68800235, 0.2685226, 1)
+emission_operator = 1
+emission_texture = ExtResource("5_8aqc4")
+normal_enabled = true
+normal_texture = ExtResource("7_m5jhf")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xva7i"]
+_surfaces = [{
+"aabb": AABB(-0.015000004, -7.599596e-09, -0.09246556, 0.030000009, 1e-05, 0.09246556),
+"format": 34896613377,
+"index_count": 3,
+"index_data": PackedByteArray("AAABAAIA"),
+"name": "Accesserios",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray("AAACAP//AAD/fwAAAAAAAP//AgD//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e4pkr"]
+resource_name = "MiniJamDrillCocpit_Plane_020"
+_surfaces = [{
+"aabb": AABB(-0.015000004, -7.599596e-09, -0.09246556, 0.030000009, 1e-05, 0.09246556),
+"attribute_data": PackedByteArray("ms2RMRbhuzSazeQ3"),
+"format": 34896613399,
+"index_count": 3,
+"index_data": PackedByteArray("AAABAAIA"),
+"material": SubResource("StandardMaterial3D_5c30t"),
+"name": "Accesserios",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray("AAACAP//VNX/fwAAAABU1f//AgD//1TVVNWqKlTVqipU1aoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xva7i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wg77"]
+size = Vector3(0.20564371, 0.03256266, 0.23745704)
+
+[node name="RoundGauge" type="StaticBody3D" unique_id=1203491635 node_paths=PackedStringArray("needlePivot")]
+script = ExtResource("4_ihfmy")
+needlePivot = NodePath("Mesh/NeedlePivot")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1043549207]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.9702957, 0, 0, 0)
+mesh = SubResource("ArrayMesh_le5pc")
+
+[node name="NeedlePivot" type="Node3D" parent="Mesh" unique_id=1832316050]
+transform = Transform3D(-4.3711385e-08, 0.017452408, 0.99984765, 0, 0.9998478, -0.017452404, -0.99999994, -7.62869e-10, -4.3704727e-08, 0, 0.0030973807, 0.0124229165)
+
+[node name="Gosterge_001" type="MeshInstance3D" parent="Mesh/NeedlePivot" unique_id=806866899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014389753, 0.017448306, 0.016574442)
+mesh = SubResource("ArrayMesh_e4pkr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1698802938]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.9702957, 0, 0.015797704, 0.00393881)
+shape = SubResource("BoxShape3D_4wg77")

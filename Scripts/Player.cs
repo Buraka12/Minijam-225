@@ -3,67 +3,99 @@ using System;
 
 public partial class Player : CharacterBody3D
 {
-    private float MaxSpeed = 4.0f;
-    private float Acceleration = 25.0f;
-    private float Friction = 35.0f;
+	private float trauma = 0f;
+	private float traumaDecay = 2.5f;
+	private float maxOffset = 0.08f;
 
-    private float BaseSens = 3.0f;
+	private float MaxSpeed = 4.0f;
+	private float Acceleration = 25.0f;
+	private float Friction = 35.0f;
+
+	private float BaseSens = 3.0f;
 	private float DragSens = 0.5f;
 
-	private float Sens ;
+	private float Sens;
 
-    private Node3D Head;
-    private Camera3D Cam;
-    private RayCast3D InteractionRay;
+	private Node3D Head;
+	private Camera3D Cam;
+	private RayCast3D InteractionRay;
 
-    private IInteractable CurrTarget;
+	private IInteractable CurrTarget;
 	private IInteractable ActiveTarget;
 
 
+	private FastNoiseLite noise = new FastNoiseLite();
+	private float noiseTime = 0f;
 
-    public override void _Ready()
-    {
-        Head = GetNode<Node3D>("Head");
-        Cam = GetNode<Camera3D>("Head/Camera3D");
-        InteractionRay = GetNode<RayCast3D>("Head/Camera3D/RayCast3D");
+	public override void _Ready()
+	{
+		Head = GetNode<Node3D>("Head");
+		Cam = GetNode<Camera3D>("Head/Camera3D");
+		InteractionRay = GetNode<RayCast3D>("Head/Camera3D/RayCast3D");
+
+		noise.Seed = (int)GD.Randi();
+		noise.NoiseType = FastNoiseLite.NoiseTypeEnum.Simplex;
 
 		Sens = BaseSens;
-        Input.MouseMode = Input.MouseModeEnum.Captured;
-        
-    }
+		Input.MouseMode = Input.MouseModeEnum.Captured;
 
-    public override void _PhysicsProcess(double delta)
-    {
-        Vector3 velocity = Velocity;
+	}
 
-        HandleMovement(ref velocity , delta);
+	public override void _PhysicsProcess(double delta)
+	{
+		Vector3 velocity = Velocity;
+
+		HandleMovement(ref velocity, delta);
 		handleInteract();
+		UpdateCameraShake((float)delta);
 
-        Velocity = velocity;
-        MoveAndSlide();
-    }
+		Velocity = velocity;
+		MoveAndSlide();
+	}
 
-    public override void _Input(InputEvent @event)
-    {
-        if (@event is InputEventMouseMotion)
-        {
-            InputEventMouseMotion motion = @event as InputEventMouseMotion;
-			if(ActiveTarget != null)
+	public override void _Input(InputEvent @event)
+	{
+		if (@event is InputEventMouseMotion)
+		{
+			InputEventMouseMotion motion = @event as InputEventMouseMotion;
+			if (ActiveTarget != null)
 			{
 				Sens = DragSens;
 				ActiveTarget.OnMouseDrag(motion.Relative);
-				
+
 			}
-            Rotation = new Vector3(Rotation.X,Rotation.Y - motion.Relative.X / 1000 * Sens , Rotation.Z);
-			Head.Rotation = new Vector3(Mathf.Clamp(Head.Rotation.X - motion.Relative.Y / 1000 * Sens,Mathf.DegToRad(-85) ,Mathf.DegToRad(85)) , Head.Rotation.Y , Head.Rotation.Z);
+			Rotation = new Vector3(Rotation.X, Rotation.Y - motion.Relative.X / 1000 * Sens, Rotation.Z);
+			Head.Rotation = new Vector3(Mathf.Clamp(Head.Rotation.X - motion.Relative.Y / 1000 * Sens, Mathf.DegToRad(-85), Mathf.DegToRad(85)), Head.Rotation.Y, Head.Rotation.Z);
 		}
-        }
-    
+	}
+
+	public void AddShake(float amount)
+	{
+		trauma = Mathf.Clamp(trauma + amount, 0f, 1f);
+
+	}
+
+	private void UpdateCameraShake(float dt)
+	{
+		if (trauma > 0f)
+		{
+			trauma = Mathf.Max(0f, trauma - traumaDecay * dt);
+			float shake = trauma * trauma;
+
+			Cam.HOffset = (float)GD.RandRange(-1.0, 1.0) * maxOffset * shake;
+			Cam.VOffset = (float)GD.RandRange(-1.0, 1.0) * maxOffset * shake;
+		}
+		else
+		{
+			Cam.HOffset = 0f;
+			Cam.VOffset = 0f;
+		}
+	}
 
 
-    public void HandleMovement(ref Vector3 velocity , double delta)
-    {
-        Vector2 inputDir = Input.GetVector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward");
+	public void HandleMovement(ref Vector3 velocity, double delta)
+	{
+		Vector2 inputDir = Input.GetVector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward");
 		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
 
 		Vector3 horizontalVelocity = new Vector3(velocity.X, 0, velocity.Z);
@@ -74,25 +106,25 @@ public partial class Player : CharacterBody3D
 		velocity.X = horizontalVelocity.X;
 		velocity.Z = horizontalVelocity.Z;
 
-    }
-    private void handleInteract()
+	}
+	private void handleInteract()
 	{
 		if (Input.IsActionJustReleased("Use") && ActiveTarget != null)
-			{
-				Sens = BaseSens;
-				ActiveTarget.OnInteractEnd();
-				ActiveTarget = null;
-			}
+		{
+			Sens = BaseSens;
+			ActiveTarget.OnInteractEnd();
+			ActiveTarget = null;
+		}
 
 
 		if (InteractionRay.IsColliding())
 		{
-			
+
 
 			GodotObject colider = InteractionRay.GetCollider();
 			if (colider is IInteractable target)
 			{
-				
+
 				if (CurrTarget != target)
 				{
 					clearTarget();
@@ -109,12 +141,12 @@ public partial class Player : CharacterBody3D
 		}
 		clearTarget();
 	}
-    private void clearTarget()
+	private void clearTarget()
 	{
 		if (CurrTarget != null)
 		{
 			CurrTarget.SetHighlight(false);
-			CurrTarget=null;
+			CurrTarget = null;
 		}
 	}
 }

@@ -2,28 +2,74 @@
 
 [ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
-[ext_resource type="Environment" uid="uid://eq41se405t8v" path="res://Assets/new_environment.tres" id="1_rfhns"]
 [ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/WaterValve.tscn" id="4_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/SteamRope.tscn" id="5_3guh4"]
 [ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrottleLever.tscn" id="6_5pfqj"]
+[ext_resource type="PackedScene" uid="uid://c4lxegodqsi3n" path="res://Scenes/RoundGauge.tscn" id="6_u3744"]
 [ext_resource type="PackedScene" uid="uid://cgonlj3qwmej1" path="res://Scenes/MiniJamDrillCocpit.tscn" id="7_5pfqj"]
 
-[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("ThrottleLever", "WaterValve", "SteamRope")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pfqj"]
+albedo_color = Color(0.08319367, 0.16895416, 0.26299322, 1)
+emission_enabled = true
+emission = Color(0.066, 0.109633334, 0.22, 1)
+backlight_enabled = true
+backlight = Color(18.892157, 18.892157, 18.892157, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u3744"]
+size = Vector2(0.04, 0.4)
+center_offset = Vector3(0, 0, -0.215)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37h0l"]
+albedo_color = Color(0.51, 0.18360001, 0.18360001, 1)
+emission_enabled = true
+emission = Color(0.69, 0.09659999, 0.09659999, 1)
+backlight_enabled = true
+backlight = Color(18.892157, 18.892157, 18.892157, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5pfqj"]
+size = Vector2(0.04, 0.4)
+center_offset = Vector3(0, 0, -0.215)
+
+[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("player", "ThrottleLever", "WaterValve", "SteamRope", "TemperatureGauge", "HumidityGauge", "LeftLength", "HealthNode", "PressureNode")]
 script = ExtResource("1_7xmpc")
+player = NodePath("Player")
 ThrottleLever = NodePath("Objects/ThrotleLever")
 WaterValve = NodePath("Objects/WaterValve")
 SteamRope = NodePath("Objects/SteamRope")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=949334595]
-environment = ExtResource("1_rfhns")
+TemperatureGauge = NodePath("Objects/TempGauge")
+HumidityGauge = NodePath("Objects/HumidityGauge")
+LeftLength = NodePath("Objects/LenghtLabel")
+HealthNode = NodePath("Objects/Health")
+PressureNode = NodePath("Objects/Pressure")
 
 [node name="Player" parent="." unique_id=601120303 instance=ExtResource("1_h8pov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Lights" type="Node3D" parent="." unique_id=1844572425]
+[node name="Lights" type="Node3D" parent="." unique_id=1551375575]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=429241507]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.8063975, 2.2659264, -0.7272443)
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1856597602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8096898, 2.21958, -0.7878353)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.2
+omni_shadow_mode = 0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=1130473718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2931806, 1.195737, -0.7720089)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.1
+omni_range = 2.0
+omni_shadow_mode = 0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=942828403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2931806, 1.195737, 1.2295336)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.1
+omni_shadow_mode = 0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=227629685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00025445223, 2.528762, 2.632275)
+light_energy = 0.1
+omni_shadow_mode = 0
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
@@ -34,5 +80,32 @@ transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.866025
 
 [node name="SteamRope" parent="Objects" unique_id=1771911727 instance=ExtResource("5_3guh4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4450772, 1.8593693, -1.69426)
+
+[node name="TempGauge" parent="Objects" unique_id=1043549207 instance=ExtResource("6_u3744")]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.299, 0.931, -1.7210252)
+
+[node name="HumidityGauge" parent="Objects" unique_id=575372913 instance=ExtResource("6_u3744")]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.302, 0.866, -1.4585079)
+
+[node name="LenghtLabel" type="Label3D" parent="Objects" unique_id=1425286509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50494355, 1.9068363, -1.9167645)
+double_sided = false
+text = "30 km
+left"
+font_size = 36
+
+[node name="Pressure" type="Node3D" parent="Objects" unique_id=1629635545]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, -0.58805543, 0.86798996, -1.3880415)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Pressure" unique_id=1216185339]
+material_overlay = SubResource("StandardMaterial3D_5pfqj")
+mesh = SubResource("PlaneMesh_u3744")
+
+[node name="Health" type="Node3D" parent="Objects" unique_id=1619695113]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0.31483027, 0.86798996, -1.3880415)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Health" unique_id=47689067]
+material_overlay = SubResource("StandardMaterial3D_37h0l")
+mesh = SubResource("PlaneMesh_5pfqj")
 
 [node name="MiniJamDrillCocpit" parent="." unique_id=669224383 instance=ExtResource("7_5pfqj")]
