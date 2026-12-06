@@ -230,13 +230,23 @@ omni_shadow_mode = 0
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
-[node name="ThrotleLever" parent="Objects" unique_id=1975327120 instance=ExtResource("6_5pfqj")]
+[node name="ThrotleLever" parent="Objects" unique_id=1975327120 node_paths=PackedStringArray("sound") instance=ExtResource("6_5pfqj")]
 transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.8660254, 8.742278e-08, 0.8660254, -0.49999994, 1.7216763, 0.8588115, -1.4337747)
+sound = NodePath("DrillSound")
+
+[node name="DrillSound" parent="Objects/ThrotleLever" unique_id=640649479 instance=ExtResource("8_5705u")]
+transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216761, -3.033871, 1.1840811)
+default_stream = ExtResource("9_mevhf")
 
 [node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
 
-[node name="SteamRope" parent="Objects" unique_id=1771911727 instance=ExtResource("5_3guh4")]
+[node name="SteamRope" parent="Objects" unique_id=1771911727 node_paths=PackedStringArray("sound") instance=ExtResource("5_3guh4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4450772, 1.8593693, -1.69426)
+sound = NodePath("SteamSound")
+
+[node name="SteamSound" parent="Objects/SteamRope" unique_id=1099832814 instance=ExtResource("8_5705u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2319169, 0.5858381, -1.398126)
+default_stream = ExtResource("10_uktkc")
 
 [node name="TempGauge" parent="Objects" unique_id=1043549207 instance=ExtResource("6_u3744")]
 transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.299, 0.931, -1.7210252)
@@ -311,14 +321,6 @@ libraries/ = SubResource("AnimationLibrary_5705u")
 autoplay = &"LabelAnim"
 
 [node name="SoundEffects" type="Node3D" parent="." unique_id=330145935]
-
-[node name="DrillSound" parent="SoundEffects" unique_id=640649479 instance=ExtResource("8_5705u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36732054, -4.653224)
-default_stream = ExtResource("9_mevhf")
-
-[node name="SteamSound" parent="SoundEffects" unique_id=1099832814 instance=ExtResource("8_5705u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.676994, 2.4452074, -3.092386)
-default_stream = ExtResource("10_uktkc")
 
 [node name="AlertSound" parent="SoundEffects" unique_id=1347468081 instance=ExtResource("8_5705u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.487428, 2.193181, -1.8636155)

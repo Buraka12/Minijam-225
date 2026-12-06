@@ -8,6 +8,7 @@ public partial class InteractableBase : StaticBody3D , IInteractable
 
     protected float drag = 0.0f;
     [Export] protected float stepThreshold = 40f;
+    [Export] Node3D sound;
     protected Tween activeTween;
     public override void _Ready()
     {
