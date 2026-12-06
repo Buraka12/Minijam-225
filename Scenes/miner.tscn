@@ -22,8 +22,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1844572425]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1020767601]
-transform = Transform3D(1, 0, 0, 0, -0.4330619, 0.9013642, 0, -0.9013642, -0.4330619, 0.4303438, 2.3352096, -1.5856938)
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=429241507]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.8063975, 2.2659264, -0.7272443)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 

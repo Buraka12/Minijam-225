@@ -46,7 +46,6 @@ public partial class Miner : Node3D
     [ExportGroup("Others")]
     [Export] private bool isGameOver = false;
 
-
     public override void _Ready()
     {
         WaterValve.OnWaterStateChanged += UseWater;
@@ -88,6 +87,8 @@ public partial class Miner : Node3D
         if(Pressure >= 100) isGameOver = true;
         
         if(Temperature >= 100f){} //take damage
+
+        GD.Print("Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
     }
 
 
