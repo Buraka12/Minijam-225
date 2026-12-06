@@ -238,6 +238,7 @@ WalkSound = NodePath("WalkSound")
 [node name="WalkSound" parent="Player" unique_id=1001194839 instance=ExtResource("8_5705u")]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0, -0.67975146, 0)
 default_stream = ExtResource("4_mevhf")
+base_volume_db = -30.0
 
 [node name="Lights" type="Node3D" parent="." unique_id=1551375575]
 
@@ -275,10 +276,12 @@ sound = NodePath("DrillSound")
 [node name="DrillSound" parent="Objects/ThrotleLever" unique_id=640649479 instance=ExtResource("8_5705u")]
 transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216755, -8.003174, 4.05311)
 default_stream = ExtResource("9_mevhf")
+base_volume_db = -20.0
 
 [node name="DrillSound2" parent="Objects/ThrotleLever" unique_id=216443764 instance=ExtResource("8_5705u")]
 transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216755, -8.003174, 4.05311)
 default_stream = ExtResource("7_uktkc")
+base_volume_db = -20.0
 
 [node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
 
@@ -289,6 +292,7 @@ sound = NodePath("SteamSound")
 [node name="SteamSound" parent="Objects/SteamRope" unique_id=1099832814 instance=ExtResource("8_5705u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2319169, 0.5858381, -1.398126)
 default_stream = ExtResource("10_uktkc")
+base_volume_db = -15.0
 
 [node name="TempGauge" parent="Objects" unique_id=1043549207 instance=ExtResource("6_u3744")]
 transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.299, 0.94224775, -1.7210252)

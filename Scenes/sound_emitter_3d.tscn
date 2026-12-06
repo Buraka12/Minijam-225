@@ -6,4 +6,5 @@
 script = ExtResource("1_4tpsg")
 
 [node name="Player3D" type="AudioStreamPlayer3D" parent="." unique_id=1310317744]
+volume_db = -80.0
 max_distance = 15.0

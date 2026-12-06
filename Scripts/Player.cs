@@ -99,6 +99,18 @@ public partial class Player : CharacterBody3D
 		}
 	}
 
+	private double _stepTimer = 0.0;
+	private const double StepInterval = 0.42;
+
+	private void HandleWalkSound(double delta, Vector3 direction)
+	{
+		bool isMovingOnFloor = direction.LengthSquared() > 0.001f;
+
+		if (isMovingOnFloor)
+			WalkSound.Call("play_loop",new Variant(), 1.0f,0.05f);
+		else
+			WalkSound.Call("stop_loop",0.12f);
+	}
 
 	public void HandleMovement(ref Vector3 velocity, double delta)
 	{
@@ -109,9 +121,7 @@ public partial class Player : CharacterBody3D
 		Vector3 targetVelocity = direction != Vector3.Zero ? direction * MaxSpeed : Vector3.Zero;
 		float rate = direction != Vector3.Zero ? Acceleration : Friction;
 
-		// Sound Activation Part
-		if(direction.LengthSquared() > 0.001f) WalkSound.Call("play_loop");
-		else WalkSound.Call("stop_loop");
+		HandleWalkSound(delta,direction);
 
 		horizontalVelocity = horizontalVelocity.MoveToward(targetVelocity, rate * (float)delta);
 		velocity.X = horizontalVelocity.X;
