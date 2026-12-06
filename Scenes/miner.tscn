@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrottleLever.tscn" id="6_5pfqj"]
 [ext_resource type="PackedScene" uid="uid://c4lxegodqsi3n" path="res://Scenes/RoundGauge.tscn" id="6_u3744"]
 [ext_resource type="PackedScene" uid="uid://cgonlj3qwmej1" path="res://Scenes/MiniJamDrillCocpit.tscn" id="7_5pfqj"]
+[ext_resource type="AudioStream" uid="uid://dpxarvd6qvk0x" path="res://Assets/TestSounds/DrillSoundContiniue.wav" id="7_uktkc"]
 [ext_resource type="PackedScene" uid="uid://dbpov0jnk41xj" path="res://Scenes/sound_emitter_3d.tscn" id="8_5705u"]
 [ext_resource type="AudioStream" uid="uid://bslnusejuvxgd" path="res://Assets/TestSounds/DrillSound.wav" id="9_mevhf"]
 [ext_resource type="AudioStream" uid="uid://dfw6fvostgx5" path="res://Assets/TestSounds/SteamSound.mp3" id="10_uktkc"]
@@ -230,13 +231,18 @@ omni_shadow_mode = 0
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
-[node name="ThrotleLever" parent="Objects" unique_id=1975327120 node_paths=PackedStringArray("sound") instance=ExtResource("6_5pfqj")]
+[node name="ThrotleLever" parent="Objects" unique_id=1975327120 node_paths=PackedStringArray("sound2", "sound") instance=ExtResource("6_5pfqj")]
 transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.8660254, 8.742278e-08, 0.8660254, -0.49999994, 1.7216763, 0.8588115, -1.4337747)
+sound2 = NodePath("DrillSound2")
 sound = NodePath("DrillSound")
 
 [node name="DrillSound" parent="Objects/ThrotleLever" unique_id=640649479 instance=ExtResource("8_5705u")]
-transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216761, -3.033871, 1.1840811)
+transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216755, -8.003174, 4.05311)
 default_stream = ExtResource("9_mevhf")
+
+[node name="DrillSound2" parent="Objects/ThrotleLever" unique_id=216443764 instance=ExtResource("8_5705u")]
+transform = Transform3D(-1, 0, 8.742278e-08, 7.571035e-08, 0.5, 0.8660255, -4.371139e-08, 0.8660255, -0.5, 1.7216755, -8.003174, 4.05311)
+default_stream = ExtResource("7_uktkc")
 
 [node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
 
@@ -283,7 +289,6 @@ autoplay = &"Opening"
 
 [node name="Fade" type="MeshInstance3D" parent="." unique_id=1240427974]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.006, 0, -0.603)
-visible = false
 mesh = SubResource("PlaneMesh_v68wo")
 
 [node name="Control" type="Control" parent="Fade" unique_id=2071018570]

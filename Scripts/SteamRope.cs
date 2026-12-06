@@ -38,6 +38,8 @@ public partial class SteamRope : InteractableBase
                 activeTween = GetTree().CreateTween();
                 activeTween.TweenProperty(this, "position", levelPos[IsPulling], 0.15);
             }
+
+            if(IsPulling==1) sound.Call("play_one_shot");
         }
     }
 
