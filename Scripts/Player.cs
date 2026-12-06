@@ -27,6 +27,8 @@ public partial class Player : CharacterBody3D
 	private FastNoiseLite noise = new FastNoiseLite();
 	private float noiseTime = 0f;
 
+	public bool start = false;
+
 	public override void _Ready()
 	{
 		Head = GetNode<Node3D>("Head");
@@ -43,6 +45,10 @@ public partial class Player : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if(!start){
+			GD.Print("Yarra");
+			return;
+		}
 		Vector3 velocity = Velocity;
 
 		HandleMovement(ref velocity, delta);
@@ -55,7 +61,7 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
 	{
-		if (@event is InputEventMouseMotion)
+		if (@event is InputEventMouseMotion && start)
 		{
 			InputEventMouseMotion motion = @event as InputEventMouseMotion;
 			if (ActiveTarget != null)

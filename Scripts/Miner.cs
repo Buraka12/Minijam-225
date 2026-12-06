@@ -15,7 +15,6 @@ public partial class Miner : Node3D
     [Export] public Node3D HealthNode;
     [Export] public Node3D PressureNode;
 
-
     [ExportGroup("CheckObject")]
     [Export] private int currentThrottle = 0;
     [Export] private bool isWaterOpen = false;
@@ -55,11 +54,13 @@ public partial class Miner : Node3D
 
     [Export] private float steamPressureRate = 12f;
 
-
     [ExportGroup("Others")]
     [Export] private bool isGameOver = false;
 
     [Export] private float burnDamagePerSec = 4f;
+
+    [Export] private AnimationPlayer _animPlayer;
+    [Export] private Control startUI;
 
     //shake and sound maybe
     public event Action<float> OnDrillImpact;
@@ -199,5 +200,13 @@ public partial class Miner : Node3D
         if (ThrottleLever != null) ThrottleLever.OnThrotleChanged -= UseThrottle;
         if (WaterValve != null) WaterValve.OnWaterStateChanged -= UseWater;
         if (SteamRope != null) SteamRope.OnPullStateChanged -= UseSteam;
+    }
+
+    public override void _Input(InputEvent @event){
+        if(@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo && !player.start){
+            _animPlayer.Play("Start_Game");
+            startUI.Hide();
+            player.start = true;
+        }
     }
 }

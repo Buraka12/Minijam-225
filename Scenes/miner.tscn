@@ -30,7 +30,138 @@ backlight = Color(18.892157, 18.892157, 18.892157, 1)
 size = Vector2(0.04, 0.4)
 center_offset = Vector3(0, 0, -0.215)
 
-[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("player", "ThrottleLever", "WaterValve", "SteamRope", "TemperatureGauge", "HumidityGauge", "LeftLength", "HealthNode", "PressureNode")]
+[sub_resource type="Animation" id="Animation_tr8gn"]
+resource_name = "Opening"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.99999994, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.006, 0, -0.603), Vector3(0.0059772134, -1.1920929e-07, -2.118167)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fade/Control:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_5pfqj"]
+resource_name = "Start_Game"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.3836799, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.049496323, 0.4263066, 0.0006465316), Vector3(-0.05876282, 1.0950654, 2.6771379)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player:collision_layer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u3744"]
+_data = {
+&"Opening": SubResource("Animation_tr8gn"),
+&"Start_Game": SubResource("Animation_5pfqj")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0si3"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v68wo"]
+material = SubResource("StandardMaterial3D_k0si3")
+size = Vector2(10, 10)
+
+[sub_resource type="Animation" id="Animation_u3744"]
+resource_name = "LabelAnim"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [34, 41, 34]
+}
+
+[sub_resource type="Animation" id="Animation_37h0l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [41]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5705u"]
+_data = {
+&"LabelAnim": SubResource("Animation_u3744"),
+&"RESET": SubResource("Animation_37h0l")
+}
+
+[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("player", "ThrottleLever", "WaterValve", "SteamRope", "TemperatureGauge", "HumidityGauge", "LeftLength", "HealthNode", "PressureNode", "_animPlayer", "startUI")]
 script = ExtResource("1_7xmpc")
 player = NodePath("Player")
 ThrottleLever = NodePath("Objects/ThrotleLever")
@@ -41,9 +172,13 @@ HumidityGauge = NodePath("Objects/HumidityGauge")
 LeftLength = NodePath("Objects/LenghtLabel")
 HealthNode = NodePath("Objects/Health")
 PressureNode = NodePath("Objects/Pressure")
+_animPlayer = NodePath("AnimationPlayer")
+startUI = NodePath("Fade/Control")
 
 [node name="Player" parent="." unique_id=601120303 instance=ExtResource("1_h8pov")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(0.92729336, 0, -0.37433532, 0, 1, 0, 0.37433532, 0, 0.92729336, 0.049496323, 0.4263066, 0.0006465316)
+collision_layer = 0
+collision_mask = 0
 
 [node name="Lights" type="Node3D" parent="." unique_id=1551375575]
 
@@ -109,3 +244,45 @@ material_overlay = SubResource("StandardMaterial3D_37h0l")
 mesh = SubResource("PlaneMesh_5pfqj")
 
 [node name="MiniJamDrillCocpit" parent="." unique_id=669224383 instance=ExtResource("7_5pfqj")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1664052574]
+libraries/ = SubResource("AnimationLibrary_u3744")
+autoplay = &"Opening"
+
+[node name="Fade" type="MeshInstance3D" parent="." unique_id=1240427974]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.006, 0, -0.603)
+mesh = SubResource("PlaneMesh_v68wo")
+
+[node name="Control" type="Control" parent="Fade" unique_id=2071018570]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Fade/Control" unique_id=1651155888]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Fade/Control/MarginContainer" unique_id=1409832685]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 41
+text = "Press Any Key To Start!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade/Control/MarginContainer/Label" unique_id=1327284165]
+libraries/ = SubResource("AnimationLibrary_5705u")
+autoplay = &"LabelAnim"
