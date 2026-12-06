@@ -3,6 +3,7 @@ using System;
 
 public partial class Player : CharacterBody3D
 {
+	[Export] Control buttons;
 	private float trauma = 0f;
 	private float traumaDecay = 2.5f;
 	private float maxOffset = 0.08f;
@@ -18,7 +19,7 @@ public partial class Player : CharacterBody3D
 
 	private Node3D Head;
 	private Camera3D Cam;
-	private RayCast3D InteractionRay;
+	public RayCast3D InteractionRay;
 
 	private IInteractable CurrTarget;
 	private IInteractable ActiveTarget;
@@ -46,7 +47,6 @@ public partial class Player : CharacterBody3D
 	public override void _PhysicsProcess(double delta)
 	{
 		if(!start){
-			GD.Print("Yarra");
 			return;
 		}
 		Vector3 velocity = Velocity;
@@ -125,12 +125,10 @@ public partial class Player : CharacterBody3D
 
 		if (InteractionRay.IsColliding())
 		{
-
-
 			GodotObject colider = InteractionRay.GetCollider();
 			if (colider is IInteractable target)
 			{
-
+				buttons.Show();
 				if (CurrTarget != target)
 				{
 					clearTarget();
@@ -150,7 +148,8 @@ public partial class Player : CharacterBody3D
 	private void clearTarget()
 	{
 		if (CurrTarget != null)
-		{
+		{	
+			buttons.Hide();
 			CurrTarget.SetHighlight(false);
 			CurrTarget = null;
 		}

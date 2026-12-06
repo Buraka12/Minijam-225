@@ -1,0 +1,23 @@
+{
+    "TempGauge":{
+        "Name":"Tempeture Gauge",
+        "Context": "Shows the current temperature. If the temperature is too high, the vehicle takes damage."
+    },
+    "HumidityGauge":{
+        "Name":"Humidity Gauge",
+        "Context":"Shows the current humidity. As humidity rises, giant worms come to your area more frequently. It gradually decreases as you progress."
+    },
+    "SteamRope":{
+        "Name": "Steam Rope",
+        "Context":"Can be used to repel giant worms, but it also creates more humidity and pressure."
+    },
+    "WaterValve":{
+        "Name":"Water Valve",
+        "Context":"Reduces temperature by spraying water onto the drill, but it also increases pressure."
+    },
+    "ThrotleLever":{
+        "Name":"Throtle Lever",
+        "Context":"Controls the speed level. The faster you go, the higher the temperature rises."
+    }
+    
+}

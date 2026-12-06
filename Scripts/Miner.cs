@@ -155,7 +155,7 @@ public partial class Miner : Node3D
 
         if (Temperature >= 100f) TakeDamage(burnDamagePerSec * dt);
 
-        GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
+        // GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
     }
 
     private void HandleDrillImpacts(float dt)

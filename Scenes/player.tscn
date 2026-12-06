@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c0u7rklehnbba" path="res://Scripts/Player.cs" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://31ynihmad64a" path="res://Assets/UIs/chrossair.png" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://dlpq5w2g8fnhu" path="res://Scripts/InfoUi.cs" id="3_6t5aa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mrk7y"]
 radius = 0.4
 height = 1.65
 
-[node name="Player" type="CharacterBody3D" unique_id=601120303]
+[node name="Player" type="CharacterBody3D" unique_id=601120303 node_paths=PackedStringArray("buttons")]
 script = ExtResource("1_v0iea")
+buttons = NodePath("CanvasLayer/Buttons")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1334530785]
 
@@ -25,6 +27,113 @@ offset_bottom = 4.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_cvnsp")
+
+[node name="InfoUI" type="Control" parent="CanvasLayer" unique_id=1456187295 node_paths=PackedStringArray("_titleLabel", "_contextLabel", "_player")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_6t5aa")
+_titleLabel = NodePath("MarginContainer/VBoxContainer/TitleLabel")
+_contextLabel = NodePath("MarginContainer/VBoxContainer/ContextLabel")
+_player = NodePath("../..")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/InfoUI" unique_id=579576200]
+custom_minimum_size = Vector2(720, 720)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/InfoUI/MarginContainer" unique_id=1251458197]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/InfoUI/MarginContainer/Panel" unique_id=1470136387]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -720.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 34
+text = "F To Exit!"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/InfoUI/MarginContainer" unique_id=1006050878]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/InfoUI/MarginContainer/VBoxContainer" unique_id=1250925349]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Title"
+
+[node name="Seperator" type="ColorRect" parent="CanvasLayer/InfoUI/MarginContainer/VBoxContainer" unique_id=806469419]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ContextLabel" type="RichTextLabel" parent="CanvasLayer/InfoUI/MarginContainer/VBoxContainer" unique_id=471611937]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 45
+text = "Context
+"
+fit_content = true
+
+[node name="Buttons" type="Control" parent="CanvasLayer" unique_id=308159887]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Buttons" unique_id=2107140902]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -88.0
+offset_right = 244.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Buttons/MarginContainer" unique_id=777659247]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/Buttons/MarginContainer/VBoxContainer" unique_id=958003493]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 30
+text = "Mouse1: Interact"
+vertical_alignment = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/Buttons/MarginContainer/VBoxContainer" unique_id=1738903510]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 30
+text = "F: Inspect"
+vertical_alignment = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=906227029]
 shape = SubResource("CapsuleShape3D_mrk7y")
