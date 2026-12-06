@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://brllukp84c770"]
+
+[ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_8xehf"]
+[ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="3_0d6fd"]
+[ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrottleLever.tscn" id="4_25yb8"]
+[ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/WaterValve.tscn" id="5_yhinm"]
+[ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/SteamRope.tscn" id="6_p55so"]
+[ext_resource type="PackedScene" uid="uid://cgonlj3qwmej1" path="res://Scenes/MiniJamDrillCocpit.tscn" id="7_k7v1a"]
+
+[node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("ThrottleLever", "WaterValve", "SteamRope")]
+script = ExtResource("1_8xehf")
+ThrottleLever = NodePath("Objects/ThrotleLever")
+WaterValve = NodePath("Objects/WaterValve")
+SteamRope = NodePath("Objects/SteamRope")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1835352914]
+
+[node name="Player" parent="." unique_id=601120303 instance=ExtResource("3_0d6fd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Lights" type="Node3D" parent="." unique_id=1844572425]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=401878783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8096898, 2.21958, -0.7878353)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.2
+omni_shadow_mode = 0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=1633602983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2931806, 1.195737, -0.7720089)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.1
+omni_range = 2.0
+omni_shadow_mode = 0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=2113884844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2931806, 1.195737, 1.2295336)
+light_color = Color(1, 0.75686276, 0.5921569, 1)
+light_energy = 0.1
+omni_shadow_mode = 0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=1216050207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00025445223, 2.528762, 2.632275)
+light_energy = 0.1
+omni_shadow_mode = 0
+
+[node name="Objects" type="Node3D" parent="." unique_id=1725361015]
+
+[node name="ThrotleLever" parent="Objects" unique_id=1975327120 instance=ExtResource("4_25yb8")]
+transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.8660254, 8.742278e-08, 0.8660254, -0.49999994, 1.7216763, 0.8588115, -1.4337747)
+
+[node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("5_yhinm")]
+
+[node name="SteamRope" parent="Objects" unique_id=1771911727 instance=ExtResource("6_p55so")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4450772, 1.8593693, -1.69426)
+
+[node name="MiniJamDrillCocpit" parent="." unique_id=669224383 instance=ExtResource("7_k7v1a")]
