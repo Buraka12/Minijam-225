@@ -26,12 +26,16 @@ public partial class WaterValve : InteractableBase
                 OnWaterStateChanged?.Invoke(IsOpen);
                 activeTween?.Kill();
                 activeTween = GetTree().CreateTween();
-                
+
                 var condition = IsOpen ? 90.0f : 0.0f;
-                activeTween.TweenProperty(tmesh,"rotation:x",Mathf.DegToRad(condition),0.5);
+                activeTween.TweenProperty(tmesh, "rotation:x", Mathf.DegToRad(condition), 0.5);
 
 
             }
+            if (IsOpen)
+                sound?.Call("play_loop", new Variant(), 1.0f, 0.15f);
+            else
+                sound?.Call("stop_loop", 0.25f);
         }
     }
 

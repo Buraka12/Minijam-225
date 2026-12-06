@@ -23,7 +23,7 @@ public partial class Miner : Node3D
 
     [ExportGroup("Distance")]
     [Export] private float TotalDistance;
-    [Export] private float TargetDistance = 30f;
+    [Export] private float TargetDistance = 20f;
     [Export] private float BiomeDistance;
     [Export] private float NextBiomeLength;
 
@@ -75,8 +75,27 @@ public partial class Miner : Node3D
     private readonly float[] maxBumpInterval = { 0f, 4.5f, 2.2f, 0.8f };
     private readonly float[] bumpIntensity = { 0f, 0.15f, 0.30f, 0.50f };
 
+    [ExportGroup("Warning")]
+    [Export] public SonarSystem SonarSystem;
+    [Export] public Node3D AlertSound;
+    [Export] public OmniLight3D WarningLight;
+    [Export] private float alertPulseSpeed = 8f; // Yanıp sönme hızı
+
+
+    [ExportGroup("GameOver UI")]
+    [Export] private Control gameOverScreen;
+    [Export] private Label gameOverTitle;
+    [Export] private Label gameOverReason;
+
+    private bool hasGameStarted = false;
+    public bool IsGameOver => isGameOver;
+
+    private bool isAlertActive = false;
+    private float alertPulseTime = 0f;
     public override void _Ready()
     {
+        if (gameOverScreen != null) gameOverScreen.Hide();
+        LeftLength.Text = (TargetDistance - TotalDistance).ToString("F2") + "KM\nLeft";
         WaterValve.OnWaterStateChanged += UseWater;
         SteamRope.OnPullStateChanged += UseSteam;
         ThrottleLever.OnThrotleChanged += UseThrottle;
@@ -84,14 +103,20 @@ public partial class Miner : Node3D
         Humidity = (float)GD.RandRange(5f, 25f);
         NextBiomeLength = (float)GD.RandRange(5f, 7f);
 
-
+        if (WarningLight != null) WarningLight.LightEnergy = 0f;
     }
 
     public override void _Process(double delta)
     {
         float dt = (float)delta;
 
-        if (isGameOver) return;
+        if (!hasGameStarted) return;
+
+        if (isGameOver)
+        {
+            StopWarning();
+            return;
+        }
 
         if (currentThrottle > 0) HandleDrillImpacts(dt);
 
@@ -101,7 +126,7 @@ public partial class Miner : Node3D
 
         if (TotalDistance >= TargetDistance)
         {
-            isGameOver = true;
+            TriggerGameOver("YOU ESCAPED", "Target distance reached. Restarting...");
             return;
         }
 
@@ -117,6 +142,8 @@ public partial class Miner : Node3D
         CurrentSpeed = speedPerLevel[currentThrottle];
         Temperature += CurrentSpeed * heatPerSpeed * dt;
         Pressure -= CurrentSpeed * pressureDropPerSpeed * dt;
+
+        HandleWarning(dt);
 
         if (isWaterOpen)
         {
@@ -134,7 +161,11 @@ public partial class Miner : Node3D
             Pressure += steamPressureRate * dt;
         }
 
-        if (Pressure >= 100) isGameOver = true;
+        if (Pressure >= 100f)
+        {
+            TriggerGameOver("GAME OVER", "Boiler exploded from extreme pressure.");
+            return;
+        }
 
         Temperature = Mathf.Clamp(Temperature, 35f, 120f);
         Humidity = Mathf.Clamp(Humidity, 5f, 100f);
@@ -158,7 +189,7 @@ public partial class Miner : Node3D
 
         if (Temperature >= 100f) TakeDamage(burnDamagePerSec * dt);
 
-        /* GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure); */
+        GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
     }
 
     private void HandleDrillImpacts(float dt)
@@ -177,6 +208,57 @@ public partial class Miner : Node3D
             bumpTimer = (float)GD.RandRange(minBumpInterval[currentThrottle], maxBumpInterval[currentThrottle]);
         }
     }
+    private void HandleWarning(float dt)
+    {
+        bool isOverheating = Temperature >= 100f;
+        bool isWormBiting = SonarSystem != null && SonarSystem.HasWormAttacking;
+        bool shouldAlert = isOverheating || isWormBiting;
+
+        // Ses sadece durum değiştiğinde tetiklenir (her karede Call yapılmaz)
+        if (shouldAlert && !isAlertActive)
+        {
+            isAlertActive = true;
+            alertPulseTime = 0f;
+            AlertSound?.Call("play_loop", new Variant(), 1.0f, 0.08f);
+        }
+        else if (!shouldAlert && isAlertActive)
+        {
+            StopWarning();
+        }
+
+        // Işık enerjisi: aktifken 0 ile 2 arasında yumuşak salınım, değilken 0'a sönme
+        if (WarningLight != null)
+        {
+            if (isAlertActive)
+            {
+                alertPulseTime += dt * alertPulseSpeed;
+                // 1 - Cos(t) formülü tam olarak 0'dan başlar, 2'ye çıkar ve 0'a iner
+                WarningLight.LightEnergy = 1f - Mathf.Cos(alertPulseTime);
+            }
+            else if (WarningLight.LightEnergy > 0.01f)
+            {
+                WarningLight.LightEnergy = Mathf.Lerp(WarningLight.LightEnergy, 0f, dt * 10f);
+            }
+            else
+            {
+                WarningLight.LightEnergy = 0f;
+            }
+        }
+    }
+
+    private void StopWarning()
+    {
+        if (isAlertActive)
+        {
+            isAlertActive = false;
+            AlertSound?.Call("stop_loop", 0.25f);
+        }
+
+        if (WarningLight != null && isGameOver)
+        {
+            WarningLight.LightEnergy = 0f;
+        }
+    }
     public void TakeDamage(float damage, bool isWormHit = false)
     {
         if (isGameOver) return;
@@ -191,7 +273,10 @@ public partial class Miner : Node3D
 
         if (Hp <= 0f)
         {
-            isGameOver = true;
+            string reason = isWormHit
+                ? "The drill was destroyed by worms."
+                : "The drill melted from overheating.";
+            TriggerGameOver("GAME OVER", reason);
         }
     }
 
@@ -223,11 +308,43 @@ public partial class Miner : Node3D
 
     public override void _Input(InputEvent @event)
     {
-        if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo && !player.start)
+        if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo && !hasGameStarted)
         {
+            hasGameStarted = true;
             _animPlayer.Play("Start_Game");
             startUI.Hide();
             player.start = true;
+        }
+    }
+
+    private async void TriggerGameOver(string title, string reason)
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+
+        StopWarning();
+        currentThrottle = 0;
+        isWaterOpen = false;
+        isSteamPulling = false;
+        player?.Freeze();
+
+        if (gameOverTitle != null) gameOverTitle.Text = title;
+        if (gameOverReason != null) gameOverReason.Text = reason;
+
+        if (gameOverScreen != null)
+        {
+            gameOverScreen.Modulate = new Color(1f, 1f, 1f, 0f);
+            gameOverScreen.Show();
+
+            Tween fadeTween = GetTree().CreateTween();
+            fadeTween.TweenProperty(gameOverScreen, "modulate:a", 1f, 0.8f);
+        }
+
+        await ToSignal(GetTree().CreateTimer(5.0f), SceneTreeTimer.SignalName.Timeout);
+
+        if (IsInsideTree())
+        {
+            GetTree().ReloadCurrentScene();
         }
     }
 }
