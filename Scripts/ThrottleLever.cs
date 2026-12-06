@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class ThrotleLever : InteractableBase
+public partial class ThrottleLever : InteractableBase
 {
     public event Action<int> OnThrotleChanged;
     public int currLevel = 0;

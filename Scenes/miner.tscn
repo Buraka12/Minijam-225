@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
 [ext_resource type="Environment" uid="uid://eq41se405t8v" path="res://Assets/new_environment.tres" id="1_rfhns"]
 [ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/WaterValve.tscn" id="4_7xmpc"]
-[ext_resource type="PackedScene" uid="uid://smbxggv3rlc3" path="res://Scenes/DrillCokpit.tscn" id="4_rfhns"]
 [ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/SteamRope.tscn" id="5_3guh4"]
-[ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrotleLever.tscn" id="6_5pfqj"]
+[ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrottleLever.tscn" id="6_5pfqj"]
+[ext_resource type="PackedScene" uid="uid://cgonlj3qwmej1" path="res://Scenes/MiniJamDrillCocpit.tscn" id="7_5pfqj"]
 
 [node name="Miner" type="Node3D" unique_id=41125613 node_paths=PackedStringArray("ThrotleLever", "WaterValve", "SteamRope")]
 script = ExtResource("1_7xmpc")
@@ -21,19 +21,21 @@ environment = ExtResource("1_rfhns")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1844572425]
-transform = Transform3D(1, 0, 0, 0, -0.5819158, 0.81324905, 0, -0.81324905, -0.5819158, 0, 2.2834802, -1.8266122)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1020767601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47761703, -0.105835795, -0.075730085)
+transform = Transform3D(1, 0, 0, 0, -0.4330619, 0.9013642, 0, -0.9013642, -0.4330619, 0.4303438, 2.3352096, -1.5856938)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1725361015]
 
 [node name="ThrotleLever" parent="Objects" unique_id=1975327120 instance=ExtResource("6_5pfqj")]
 transform = Transform3D(-1, 7.571034e-08, -4.371138e-08, 0, 0.49999994, 0.8660254, 8.742278e-08, 0.8660254, -0.49999994, 1.7216763, 0.91329944, -1.5774555)
+visible = false
 
 [node name="WaterValve" parent="Objects" unique_id=1045680462 instance=ExtResource("4_7xmpc")]
+visible = false
 
 [node name="SteamRope" parent="Objects" unique_id=1771911727 instance=ExtResource("5_3guh4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4450772, 1.8593693, -1.69426)
+visible = false
 
-[node name="MiniJamDrillCocpit" parent="." unique_id=672363371 instance=ExtResource("4_rfhns")]
+[node name="MiniJamDrillCocpit" parent="." unique_id=669224383 instance=ExtResource("7_5pfqj")]
