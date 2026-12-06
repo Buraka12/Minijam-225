@@ -13,8 +13,6 @@ ThrottleLever = NodePath("Objects/ThrotleLever")
 WaterValve = NodePath("Objects/WaterValve")
 SteamRope = NodePath("Objects/SteamRope")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1835352914]
-
 [node name="Player" parent="." unique_id=601120303 instance=ExtResource("3_0d6fd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
