@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
+[ext_resource type="Script" uid="uid://bprv8f4qxtp0" path="res://Scripts/SonarSystem.cs" id="2_2rn1f"]
 [ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/WaterValve.tscn" id="4_7xmpc"]
 [ext_resource type="AudioStream" uid="uid://5x0h1voolr6j" path="res://Assets/TestSounds/WalkSound.mp3" id="4_mevhf"]
 [ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/SteamRope.tscn" id="5_3guh4"]
@@ -13,6 +14,22 @@
 [ext_resource type="AudioStream" uid="uid://bslnusejuvxgd" path="res://Assets/TestSounds/DrillSound.wav" id="9_mevhf"]
 [ext_resource type="AudioStream" uid="uid://dpgdw1y1ivv1c" path="res://Assets/TestSounds/SteamSound.wav" id="10_uktkc"]
 [ext_resource type="AudioStream" uid="uid://giet623kph6o" path="res://Assets/TestSounds/AlertSound.mp3" id="11_2rn1f"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jt7wh"]
+viewport_path = NodePath("SonarViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ao78y"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_jt7wh")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_s7nlf"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ao78y")
+size = Vector2(0.59, 0.59)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2rn1f"]
+size = Vector2(0.59, 0.59)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pfqj"]
 albedo_color = Color(0.08319367, 0.16895416, 0.26299322, 1)
@@ -193,6 +210,25 @@ PressureNode = NodePath("Objects/Pressure")
 _animPlayer = NodePath("AnimationPlayer")
 startUI = NodePath("Fade/Control")
 
+[node name="Screen2" type="MeshInstance3D" parent="." unique_id=535055301]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.9702957, 0.77495307, 0.915, -1.579556)
+mesh = SubResource("PlaneMesh_s7nlf")
+
+[node name="SonarViewport" type="SubViewport" parent="." unique_id=784981274]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="Screen" type="MeshInstance3D" parent="SonarViewport" unique_id=970801488]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.9702957, 0.77495307, 0.915, -1.579556)
+visible = false
+mesh = SubResource("PlaneMesh_2rn1f")
+
+[node name="SonarDisplay" type="Node2D" parent="SonarViewport" unique_id=2085657008 node_paths=PackedStringArray("MinerRef")]
+script = ExtResource("2_2rn1f")
+MinerRef = NodePath("../..")
+wormSpeed = 5.0
+wormMaxHp = 50.0
+
 [node name="Player" parent="." unique_id=601120303 node_paths=PackedStringArray("WalkSound") instance=ExtResource("1_h8pov")]
 transform = Transform3D(0.92729336, 0, -0.37433532, 0, 1, 0, 0.37433532, 0, 0.92729336, 0.049496323, 0.4263066, 0.0006465316)
 collision_layer = 0
@@ -255,10 +291,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2319169, 0.5858381, -1.3981
 default_stream = ExtResource("10_uktkc")
 
 [node name="TempGauge" parent="Objects" unique_id=1043549207 instance=ExtResource("6_u3744")]
-transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.299, 0.931, -1.7210252)
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.299, 0.94224775, -1.7210252)
 
 [node name="HumidityGauge" parent="Objects" unique_id=575372913 instance=ExtResource("6_u3744")]
-transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.302, 0.866, -1.4585079)
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -0.302, 0.8747094, -1.4585079)
 
 [node name="LenghtLabel" type="Label3D" parent="Objects" unique_id=1425286509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50494355, 1.9068363, -1.9167645)

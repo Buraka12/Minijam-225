@@ -19,6 +19,7 @@ public partial class Miner : Node3D
     [Export] private int currentThrottle = 0;
     [Export] private bool isWaterOpen = false;
     [Export] private bool isSteamPulling = false;
+    public bool IsSteamPulling => isSteamPulling;
 
     [ExportGroup("Distance")]
     [Export] private float TotalDistance;
@@ -62,8 +63,12 @@ public partial class Miner : Node3D
     [Export] private AnimationPlayer _animPlayer;
     [Export] private Control startUI;
 
+    public bool HasStartedMoving { get; private set; } = false;
+
     //shake and sound maybe
     public event Action<float> OnDrillImpact;
+
+    public event Action<float, bool> OnDamageTaken;
 
     private float bumpTimer = 0f;
     private readonly float[] minBumpInterval = { 0f, 2.5f, 1.0f, 0.3f };
@@ -127,8 +132,6 @@ public partial class Miner : Node3D
             Humidity += steamHumidityRate * dt;
 
             Pressure += steamPressureRate * dt;
-
-            //damage to worms
         }
 
         if (Pressure >= 100) isGameOver = true;
@@ -155,7 +158,7 @@ public partial class Miner : Node3D
 
         if (Temperature >= 100f) TakeDamage(burnDamagePerSec * dt);
 
-        GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
+        /* GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure); */
     }
 
     private void HandleDrillImpacts(float dt)
@@ -174,9 +177,18 @@ public partial class Miner : Node3D
             bumpTimer = (float)GD.RandRange(minBumpInterval[currentThrottle], maxBumpInterval[currentThrottle]);
         }
     }
-    private void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool isWormHit = false)
     {
+        if (isGameOver) return;
+
         Hp = Mathf.Max(0f, Hp - damage);
+        OnDamageTaken?.Invoke(damage, isWormHit); //Ses kısmına ekle
+
+        if (isWormHit)
+        {
+            player?.AddShake(0.65f); // Solucan Srsıntısı
+        }
+
         if (Hp <= 0f)
         {
             isGameOver = true;
@@ -188,6 +200,10 @@ public partial class Miner : Node3D
         currentThrottle = newLevel;
         bumpTimer = 0.2f;
 
+        if (newLevel > 0)
+        {
+            HasStartedMoving = true;
+        }
     }
     public void UseWater(bool newWater)
     {

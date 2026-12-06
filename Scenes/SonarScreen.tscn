@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cp10vb2sbvra0"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4jv7r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jv7r"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_4jv7r")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2rn1f"]
+material = SubResource("StandardMaterial3D_4jv7r")
+size = Vector2(0.59, 0.59)
+
+[node name="Screen" type="MeshInstance3D" unique_id=2057119463]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.9702957, 0, 0, 0)
+mesh = SubResource("PlaneMesh_2rn1f")
