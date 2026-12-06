@@ -111,6 +111,7 @@ shadow_mesh = SubResource("ArrayMesh_xva7i")
 size = Vector3(0.20564371, 0.03256266, 0.23745704)
 
 [node name="RoundGauge" type="StaticBody3D" unique_id=1203491635 node_paths=PackedStringArray("needlePivot")]
+collision_layer = 5
 script = ExtResource("4_ihfmy")
 needlePivot = NodePath("Mesh/NeedlePivot")
 
@@ -119,7 +120,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.24192189, 0, 0.24192189, 0.970
 mesh = SubResource("ArrayMesh_le5pc")
 
 [node name="NeedlePivot" type="Node3D" parent="Mesh" unique_id=1832316050]
-transform = Transform3D(-4.3711385e-08, 0.017452408, 0.99984765, 0, 0.9998478, -0.017452404, -0.99999994, -7.62869e-10, -4.3704727e-08, 0, 0.0030973807, 0.0124229165)
+transform = Transform3D(-4.3711385e-08, 0.01745241, 0.99984765, 0, 0.9998478, -0.017452406, -0.99999994, -7.628691e-10, -4.3704727e-08, 0, 0.0030973807, 0.0124229165)
 
 [node name="Gosterge_001" type="MeshInstance3D" parent="Mesh/NeedlePivot" unique_id=806866899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014389753, 0.017448306, 0.016574442)

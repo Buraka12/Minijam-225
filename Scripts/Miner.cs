@@ -155,7 +155,7 @@ public partial class Miner : Node3D
 
         if (Temperature >= 100f) TakeDamage(burnDamagePerSec * dt);
 
-        // GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
+        GD.Print("HP: " + Hp + "  Temp: " + Temperature + "  Hum: " + Humidity + "  Pres: " + Pressure);
     }
 
     private void HandleDrillImpacts(float dt)
@@ -176,9 +176,12 @@ public partial class Miner : Node3D
     }
     private void TakeDamage(float damage)
     {
-        Hp -= damage;
+        Hp = Mathf.Max(0f, Hp - damage);
+        if (Hp <= 0f)
+        {
+            isGameOver = true;
+        }
     }
-
 
     public void UseThrottle(int newLevel)
     {
@@ -202,8 +205,10 @@ public partial class Miner : Node3D
         if (SteamRope != null) SteamRope.OnPullStateChanged -= UseSteam;
     }
 
-    public override void _Input(InputEvent @event){
-        if(@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo && !player.start){
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo && !player.start)
+        {
             _animPlayer.Play("Start_Game");
             startUI.Hide();
             player.start = true;
