@@ -4,6 +4,7 @@ using System;
 public partial class Player : CharacterBody3D
 {
 	[Export] Control buttons;
+	[Export] Node3D WalkSound;
 	private float trauma = 0f;
 	private float traumaDecay = 2.5f;
 	private float maxOffset = 0.08f;
@@ -108,10 +109,13 @@ public partial class Player : CharacterBody3D
 		Vector3 targetVelocity = direction != Vector3.Zero ? direction * MaxSpeed : Vector3.Zero;
 		float rate = direction != Vector3.Zero ? Acceleration : Friction;
 
+		// Sound Activation Part
+		if(direction.LengthSquared() > 0.001f) WalkSound.Call("play_loop");
+		else WalkSound.Call("stop_loop");
+
 		horizontalVelocity = horizontalVelocity.MoveToward(targetVelocity, rate * (float)delta);
 		velocity.X = horizontalVelocity.X;
 		velocity.Z = horizontalVelocity.Z;
-
 	}
 	private void handleInteract()
 	{

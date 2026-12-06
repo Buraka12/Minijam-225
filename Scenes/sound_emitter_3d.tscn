@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dbpov0jnk41xj"]
+
+[ext_resource type="Script" uid="uid://dl0a700kso5ye" path="res://Scripts/sound_emitter_3d.gd" id="1_4tpsg"]
+
+[node name="SoundEmitter3D" type="Node3D" unique_id=1001194839]
+script = ExtResource("1_4tpsg")
+
+[node name="Player3D" type="AudioStreamPlayer3D" parent="." unique_id=1310317744]
+max_distance = 15.0

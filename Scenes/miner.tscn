@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://caogcrls7g2rt" path="res://Scripts/Miner.cs" id="1_7xmpc"]
 [ext_resource type="PackedScene" uid="uid://b3bsio5q0kfjj" path="res://Scenes/player.tscn" id="1_h8pov"]
 [ext_resource type="PackedScene" uid="uid://ddeuee7xdur14" path="res://Scenes/WaterValve.tscn" id="4_7xmpc"]
+[ext_resource type="AudioStream" uid="uid://5x0h1voolr6j" path="res://Assets/TestSounds/WalkSound.mp3" id="4_mevhf"]
 [ext_resource type="PackedScene" uid="uid://1ria4jrrthch" path="res://Scenes/SteamRope.tscn" id="5_3guh4"]
 [ext_resource type="PackedScene" uid="uid://u3woxvogf8g2" path="res://Scenes/ThrottleLever.tscn" id="6_5pfqj"]
 [ext_resource type="PackedScene" uid="uid://c4lxegodqsi3n" path="res://Scenes/RoundGauge.tscn" id="6_u3744"]
 [ext_resource type="PackedScene" uid="uid://cgonlj3qwmej1" path="res://Scenes/MiniJamDrillCocpit.tscn" id="7_5pfqj"]
+[ext_resource type="PackedScene" uid="uid://dbpov0jnk41xj" path="res://Scenes/sound_emitter_3d.tscn" id="8_5705u"]
+[ext_resource type="AudioStream" uid="uid://bslnusejuvxgd" path="res://Assets/TestSounds/DrillSound.wav" id="9_mevhf"]
+[ext_resource type="AudioStream" uid="uid://dfw6fvostgx5" path="res://Assets/TestSounds/SteamSound.mp3" id="10_uktkc"]
+[ext_resource type="AudioStream" uid="uid://giet623kph6o" path="res://Assets/TestSounds/AlertSound.mp3" id="11_2rn1f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pfqj"]
 albedo_color = Color(0.08319367, 0.16895416, 0.26299322, 1)
@@ -187,10 +192,15 @@ PressureNode = NodePath("Objects/Pressure")
 _animPlayer = NodePath("AnimationPlayer")
 startUI = NodePath("Fade/Control")
 
-[node name="Player" parent="." unique_id=601120303 instance=ExtResource("1_h8pov")]
+[node name="Player" parent="." unique_id=601120303 node_paths=PackedStringArray("WalkSound") instance=ExtResource("1_h8pov")]
 transform = Transform3D(0.92729336, 0, -0.37433532, 0, 1, 0, 0.37433532, 0, 0.92729336, 0.049496323, 0.4263066, 0.0006465316)
 collision_layer = 0
 collision_mask = 0
+WalkSound = NodePath("WalkSound")
+
+[node name="WalkSound" parent="Player" unique_id=1001194839 instance=ExtResource("8_5705u")]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0, -0.67975146, 0)
+default_stream = ExtResource("4_mevhf")
 
 [node name="Lights" type="Node3D" parent="." unique_id=1551375575]
 
@@ -263,6 +273,7 @@ autoplay = &"Opening"
 
 [node name="Fade" type="MeshInstance3D" parent="." unique_id=1240427974]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.006, 0, -0.603)
+visible = false
 mesh = SubResource("PlaneMesh_v68wo")
 
 [node name="Control" type="Control" parent="Fade" unique_id=2071018570]
@@ -298,3 +309,17 @@ text = "Press Any Key To Start!"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Fade/Control/MarginContainer/Label" unique_id=1327284165]
 libraries/ = SubResource("AnimationLibrary_5705u")
 autoplay = &"LabelAnim"
+
+[node name="SoundEffects" type="Node3D" parent="." unique_id=330145935]
+
+[node name="DrillSound" parent="SoundEffects" unique_id=640649479 instance=ExtResource("8_5705u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36732054, -4.653224)
+default_stream = ExtResource("9_mevhf")
+
+[node name="SteamSound" parent="SoundEffects" unique_id=1099832814 instance=ExtResource("8_5705u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.676994, 2.4452074, -3.092386)
+default_stream = ExtResource("10_uktkc")
+
+[node name="AlertSound" parent="SoundEffects" unique_id=1347468081 instance=ExtResource("8_5705u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.487428, 2.193181, -1.8636155)
+default_stream = ExtResource("11_2rn1f")
