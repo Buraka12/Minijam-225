@@ -11,7 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dpxarvd6qvk0x" path="res://Assets/TestSounds/DrillSoundContiniue.wav" id="7_uktkc"]
 [ext_resource type="PackedScene" uid="uid://dbpov0jnk41xj" path="res://Scenes/sound_emitter_3d.tscn" id="8_5705u"]
 [ext_resource type="AudioStream" uid="uid://bslnusejuvxgd" path="res://Assets/TestSounds/DrillSound.wav" id="9_mevhf"]
-[ext_resource type="AudioStream" uid="uid://dfw6fvostgx5" path="res://Assets/TestSounds/SteamSound.mp3" id="10_uktkc"]
+[ext_resource type="AudioStream" uid="uid://dpgdw1y1ivv1c" path="res://Assets/TestSounds/SteamSound.wav" id="10_uktkc"]
 [ext_resource type="AudioStream" uid="uid://giet623kph6o" path="res://Assets/TestSounds/AlertSound.mp3" id="11_2rn1f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pfqj"]
